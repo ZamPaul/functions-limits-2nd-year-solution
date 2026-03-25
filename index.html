@@ -1,0 +1,1888 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapter 1 — Full Solutions</title>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --bg2: #181b24;
+        --bg3: #1e2130;
+        --card: #242838;
+        --border: #2e3348;
+        --accent: #5b8af0;
+        --accent2: #7ec8a0;
+        --accent3: #f0b45b;
+        --accent4: #e07070;
+        --text: #e4e8f0;
+        --muted: #8891a8;
+        --skip: #e07070;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Georgia", serif;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .header {
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 28px;
+      }
+      .header h1 {
+        font-size: 22px;
+        font-weight: normal;
+        color: var(--text);
+        letter-spacing: 0.02em;
+      }
+      .header p {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 4px;
+        font-family: sans-serif;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 4px;
+        padding: 16px 28px 0;
+        background: var(--bg2);
+        overflow-x: auto;
+      }
+      .tab {
+        padding: 9px 20px;
+        border-radius: 8px 8px 0 0;
+        border: 1px solid var(--border);
+        border-bottom: none;
+        background: var(--bg3);
+        color: var(--muted);
+        font-family: sans-serif;
+        font-size: 13px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.15s;
+      }
+      .tab:hover {
+        background: var(--card);
+        color: var(--text);
+      }
+      .tab.active {
+        background: var(--bg);
+        color: var(--accent);
+        border-color: var(--accent);
+        border-bottom-color: var(--bg);
+      }
+
+      .content {
+        padding: 28px;
+        max-width: 900px;
+      }
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+
+      .ex-title {
+        font-size: 18px;
+        font-weight: normal;
+        color: var(--accent);
+        margin-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+        margin-bottom: 18px;
+        font-family: sans-serif;
+      }
+      .ex-desc {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 22px;
+        font-family: sans-serif;
+      }
+
+      .q-block {
+        margin-bottom: 26px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .q-header {
+        background: var(--bg3);
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      .q-num {
+        background: var(--accent);
+        color: #fff;
+        font-size: 11px;
+        font-weight: bold;
+        padding: 2px 9px;
+        border-radius: 4px;
+        font-family: sans-serif;
+      }
+      .q-title {
+        font-size: 14px;
+        color: var(--text);
+        font-family: sans-serif;
+      }
+      .skip-badge {
+        background: var(--skip);
+        color: #fff;
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        font-family: sans-serif;
+      }
+
+      .q-body {
+        padding: 18px;
+      }
+
+      .method {
+        background: var(--bg3);
+        border-left: 3px solid var(--accent3);
+        border-radius: 0 6px 6px 0;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+        font-family: sans-serif;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .method strong {
+        color: var(--accent3);
+      }
+
+      .part {
+        margin-bottom: 14px;
+      }
+      .part-label {
+        font-family: sans-serif;
+        font-size: 12px;
+        color: var(--accent3);
+        font-weight: bold;
+        margin-bottom: 4px;
+      }
+      .given {
+        font-style: italic;
+        color: var(--muted);
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+
+      .steps {
+        border-left: 2px solid var(--border);
+        padding-left: 16px;
+        margin: 6px 0;
+      }
+      .step {
+        margin: 4px 0;
+        font-size: 14px;
+        color: var(--text);
+      }
+      .step .lbl {
+        color: var(--muted);
+        font-size: 12px;
+        font-family: sans-serif;
+      }
+
+      .result {
+        background: var(--bg2);
+        border: 1px solid var(--accent2);
+        border-radius: 6px;
+        padding: 8px 14px;
+        margin-top: 8px;
+        font-size: 14px;
+        color: var(--accent2);
+      }
+
+      .sub-parts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      @media (max-width: 600px) {
+        .sub-parts {
+          grid-template-columns: 1fr;
+        }
+      }
+      .sub-part {
+        background: var(--bg2);
+        border-radius: 6px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+      }
+      .sub-lbl {
+        font-size: 11px;
+        color: var(--accent3);
+        font-family: sans-serif;
+        font-weight: bold;
+        margin-bottom: 4px;
+      }
+
+      .tip {
+        background: #1a1f2e;
+        border-left: 3px solid var(--accent);
+        padding: 8px 14px;
+        border-radius: 0 6px 6px 0;
+        font-size: 13px;
+        color: var(--muted);
+        margin: 10px 0;
+        font-family: sans-serif;
+      }
+      .tip strong {
+        color: var(--accent);
+      }
+
+      .formula {
+        font-family: "Courier New", monospace;
+        font-size: 13px;
+        color: var(--text);
+        background: var(--bg);
+        padding: 8px 12px;
+        border-radius: 4px;
+        margin: 4px 0;
+      }
+
+      hr.div {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 20px 0;
+      }
+
+      .ans-highlight {
+        color: var(--accent2);
+        font-weight: bold;
+      }
+      .warn {
+        color: var(--accent4);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0;
+        font-size: 13px;
+        font-family: sans-serif;
+      }
+      th {
+        background: var(--bg3);
+        color: var(--accent3);
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        font-weight: normal;
+      }
+      td {
+        padding: 5px 10px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+      td strong {
+        color: var(--text);
+      }
+
+      .disc-check {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      @media (max-width: 500px) {
+        .disc-check {
+          grid-template-columns: 1fr;
+        }
+      }
+      .check-box {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-family: sans-serif;
+        text-align: center;
+      }
+      .check-box .lbl {
+        color: var(--muted);
+        margin-bottom: 3px;
+      }
+      .check-box .val {
+        color: var(--text);
+        font-size: 13px;
+      }
+      .check-box.pass {
+        border-color: var(--accent2);
+      }
+      .check-box.fail {
+        border-color: var(--accent4);
+      }
+      .check-box.pass .lbl {
+        color: var(--accent2);
+      }
+      .check-box.fail .lbl {
+        color: var(--accent4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Chapter 1 — Functions &amp; Limits</h1>
+      <p>Punjab Board FSc Part 2 · Full Solutions with Methods</p>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="show('ex11')">Exercise 1.1</div>
+      <div class="tab" onclick="show('ex12')">Exercise 1.2</div>
+      <div class="tab" onclick="show('ex13')">Exercise 1.3</div>
+      <div class="tab" onclick="show('ex14')">Exercise 1.4</div>
+    </div>
+
+    <div class="content">
+      <!-- ==================== EX 1.1 ==================== -->
+      <div class="panel active" id="panel-ex11">
+        <div class="ex-title">
+          Exercise 1.1 — Functions, Domain, Range, Parametric &amp; Even/Odd
+        </div>
+        <div class="ex-desc">
+          Q8 (hyperbolic identities) is skipped as per your syllabus. All other
+          questions are solved below.
+        </div>
+
+        <!-- Q1 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q1</span>
+            <span class="q-title"
+              >Given f(x) = x² − x and f(x) = √(4+x). Find f(−2), f(0), f(x−1),
+              f(x²+4)</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> Substitute the given value everywhere you
+              see x in the formula. Simplify.
+            </div>
+
+            <div class="part">
+              <div class="part-label">(a) f(x) = x² − x</div>
+              <div class="sub-parts">
+                <div class="sub-part">
+                  <div class="sub-lbl">(i) f(−2)</div>
+                  <div class="step">= (−2)² − (−2) = 4 + 2</div>
+                  <div class="result">= 6</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(ii) f(0)</div>
+                  <div class="step">= (0)² − (0) = 0 − 0</div>
+                  <div class="result">= 0</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">
+                    (iii) f(x−1) — replace every x with (x−1)
+                  </div>
+                  <div class="step">= (x−1)² − (x−1)</div>
+                  <div class="step">= x²−2x+1 − x+1</div>
+                  <div class="result">= x² − 3x + 2</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">
+                    (iv) f(x²+4) — replace every x with (x²+4)
+                  </div>
+                  <div class="step">= (x²+4)² − (x²+4)</div>
+                  <div class="step">= x⁴+8x²+16 − x²−4</div>
+                  <div class="result">= x⁴ + 7x² + 12</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(b) f(x) = √(4 + x)</div>
+              <div class="sub-parts">
+                <div class="sub-part">
+                  <div class="sub-lbl">(i) f(−2)</div>
+                  <div class="step">= √(4 + (−2)) = √2</div>
+                  <div class="result">= √2</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(ii) f(0)</div>
+                  <div class="step">= √(4 + 0) = √4</div>
+                  <div class="result">= 2</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(iii) f(x−1)</div>
+                  <div class="step">= √(4 + (x−1)) = √(3 + x)</div>
+                  <div class="result">= √(x + 3)</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(iv) f(x²+4)</div>
+                  <div class="step">= √(4 + x²+4) = √(x²+8)</div>
+                  <div class="result">= √(x² + 8)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q2</span>
+            <span class="q-title">Find [f(a+h) − f(a)] / h and simplify</span>
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> This is the difference quotient — the
+              foundation of derivatives. Replace x with (a+h), subtract f(a),
+              divide by h. Cancel h from numerator and denominator.
+            </div>
+
+            <div class="part">
+              <div class="part-label">(i) f(x) = 6x − 9</div>
+              <div class="steps">
+                <div class="step">f(a+h) = 6(a+h) − 9 = 6a + 6h − 9</div>
+                <div class="step">f(a+h) − f(a) = (6a+6h−9) − (6a−9) = 6h</div>
+                <div class="step">Divide by h: 6h / h</div>
+              </div>
+              <div class="result">= 6</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(ii) f(x) = sin x</div>
+              <div class="steps">
+                <div class="step">f(a+h) − f(a) = sin(a+h) − sin a</div>
+                <div class="step">
+                  Expand using addition formula: sin a cos h + cos a sin h − sin
+                  a
+                </div>
+              </div>
+              <div class="result">
+                = sin a · (cos h − 1)/h + cos a · (sin h / h)
+              </div>
+              <div class="tip">
+                <strong>Note:</strong> This is the simplified form. As h→0, it
+                approaches cos a — that's the derivative of sin x.
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(iii) f(x) = x³ + 2x² − 1</div>
+              <div class="steps">
+                <div class="step">f(a+h) = (a+h)³ + 2(a+h)² − 1</div>
+                <div class="step">
+                  = a³ + 3a²h + 3ah² + h³ + 2a² + 4ah + 2h² − 1
+                </div>
+                <div class="step">
+                  f(a+h) − f(a) = 3a²h + 3ah² + h³ + 4ah + 2h²
+                </div>
+                <div class="step">= h(3a² + 3ah + h² + 4a + 2h)</div>
+                <div class="step">Divide by h:</div>
+              </div>
+              <div class="result">= 3a² + 4a + (3a + 2)h + h²</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(iv) f(x) = cos x</div>
+              <div class="steps">
+                <div class="step">f(a+h) − f(a) = cos(a+h) − cos a</div>
+                <div class="step">= cos a cos h − sin a sin h − cos a</div>
+              </div>
+              <div class="result">
+                = cos a · (cos h − 1)/h − sin a · (sin h / h)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q3</span>
+            <span class="q-title">Express quantities as functions</span>
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> Write the standard formula, then
+              substitute to eliminate the intermediate variable.
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (a) Perimeter P of square as function of area A
+              </div>
+              <div class="steps">
+                <div class="step">Area A = x² → side x = √A</div>
+                <div class="step">Perimeter P = 4x = 4√A</div>
+              </div>
+              <div class="result">P = 4√A</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (b) Area A of circle as function of circumference C
+              </div>
+              <div class="steps">
+                <div class="step">Circumference C = 2πr → r = C / (2π)</div>
+                <div class="step">Area A = πr² = π · (C/2π)² = πC²/4π²</div>
+              </div>
+              <div class="result">A = C² / (4π)</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (c) Volume V of cube as function of base area A
+              </div>
+              <div class="steps">
+                <div class="step">Base area A = x² → x = √A</div>
+                <div class="step">Volume V = x³ = (√A)³ = A^(3/2)</div>
+              </div>
+              <div class="result">V = A^(3/2) &nbsp; or &nbsp; V = A√A</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q4</span>
+            <span class="q-title">Find domain and range of each function</span>
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method for Domain:</strong> Find all x values where f(x)
+              is defined. For fractions: denominator ≠ 0. For square roots:
+              expression inside ≥ 0.<br />
+              <strong>Method for Range:</strong> Find all y values f can
+              actually output.
+            </div>
+
+            <div class="sub-parts">
+              <div class="sub-part">
+                <div class="sub-lbl">(i) g(x) = 2x − 5</div>
+                <div class="step">No restrictions on x.</div>
+                <div class="result">Domain = ℝ, &nbsp; Range = ℝ</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(ii) g(x) = √(x² − 4)</div>
+                <div class="step">Need x² − 4 ≥ 0 → x² ≥ 4 → |x| ≥ 2</div>
+                <div class="result">
+                  Domain = (−∞, −2] ∪ [2, +∞)<br />Range = [0, +∞)
+                </div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(iii) g(x) = √(x + 1)</div>
+                <div class="step">Need x + 1 ≥ 0 → x ≥ −1</div>
+                <div class="result">
+                  Domain = [−1, +∞), &nbsp; Range = [0, +∞)
+                </div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(iv) g(x) = √(x − 3)</div>
+                <div class="step">Need x − 3 ≥ 0 → x ≥ 3</div>
+                <div class="result">
+                  Domain = [3, +∞), &nbsp; Range = [0, +∞)
+                </div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">
+                  (v) g(x) = {(6+7x)/2, x ≤ −2 ; 4−3x, x > −2}
+                </div>
+                <div class="step">
+                  Domain = ℝ (both pieces together cover all x)
+                </div>
+                <div class="step">
+                  Piece 1: at x=−2 → (6−14)/2 = −4; as x→−∞, → −∞. Range₁ = (−∞,
+                  −4]
+                </div>
+                <div class="step">
+                  Piece 2: at x→−2⁺ → 4+6=10; as x→∞, → −∞. Range₂ = (−∞, 10)
+                </div>
+                <div class="result">Domain = ℝ, &nbsp; Range = (−∞, 10)</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">
+                  (vi) g(x) = {x−3, x &lt; 3 ; 2x+1, x ≥ 3}
+                </div>
+                <div class="step">Domain = ℝ</div>
+                <div class="step">
+                  Piece 1 (x&lt;3): at x→3⁻ gives 0 (not included); as x→−∞, →
+                  −∞. Range₁ = (−∞, 0)
+                </div>
+                <div class="step">
+                  Piece 2 (x≥3): at x=3 gives 7; as x→+∞. Range₂ = [7, +∞)
+                </div>
+                <div class="result">
+                  Domain = ℝ, &nbsp; Range = (−∞, 0) ∪ [7, +∞)
+                </div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(vii) g(x) = (x²−3x+2)/(x+1), x ≠ −1</div>
+                <div class="step">Factor: (x−1)(x−2)/(x+1)</div>
+                <div class="step">Domain = ℝ − {−1}</div>
+                <div class="step">
+                  For range: set y = (x²−3x+2)/(x+1), rearrange: x² − (3+y)x +
+                  (2−y) = 0
+                </div>
+                <div class="step">
+                  For real x: Δ = (3+y)² − 4(2−y) ≥ 0 → y² + 10y + 1 ≥ 0
+                </div>
+                <div class="step">Roots: y = −5 ± 2√6</div>
+                <div class="result">
+                  Domain = ℝ−{−1}<br />Range = (−∞, −5−2√6] ∪ [−5+2√6, +∞)
+                </div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(viii) g(x) = (x²−16)/(x−4), x ≠ 4</div>
+                <div class="step">
+                  Factor: (x+4)(x−4)/(x−4) = x+4, provided x ≠ 4
+                </div>
+                <div class="step">
+                  At x=4, y would be 8 — but x=4 is excluded.
+                </div>
+                <div class="result">Domain = ℝ − {4}<br />Range = ℝ − {8}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q5</span
+            ><span class="q-title"
+              >f(x) = x³ − ax² + bx + 1, f(2) = −3, f(−1) = 0. Find a and
+              b.</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> Substitute the given x values to form two
+              equations, then solve simultaneously.
+            </div>
+            <div class="steps">
+              <div class="step"><strong>Condition 1 — f(2) = −3:</strong></div>
+              <div class="step">
+                8 − 4a + 2b + 1 = −3 &nbsp;→&nbsp; −4a + 2b = −12 &nbsp;→&nbsp;
+                <strong>−2a + b = −6</strong> &nbsp; ...(1)
+              </div>
+              <div class="step"><strong>Condition 2 — f(−1) = 0:</strong></div>
+              <div class="step">
+                −1 − a − b + 1 = 0 &nbsp;→&nbsp; −a − b = 0 &nbsp;→&nbsp;
+                <strong>a = −b</strong> &nbsp;→&nbsp; b = −a &nbsp; ...(2)
+              </div>
+              <div class="step">
+                Substitute (2) into (1): −2a + (−a) = −6 &nbsp;→&nbsp; −3a = −6
+              </div>
+            </div>
+            <div class="result">a = 2, &nbsp; b = −2</div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q6</span
+            ><span class="q-title"
+              >Height h(x) = 40 − 10x². Find heights and when it hits
+              ground.</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> (i) Plug in x values. (ii) Set h = 0 and
+              solve for x.
+            </div>
+            <div class="part">
+              <div class="part-label">(i) Heights at given times</div>
+              <div class="sub-parts">
+                <div class="sub-part">
+                  <div class="sub-lbl">(a) x = 1 sec</div>
+                  <div class="step">h(1) = 40 − 10(1)² = 40 − 10</div>
+                  <div class="result">= 30 m</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(b) x = 1.5 sec</div>
+                  <div class="step">h(1.5) = 40 − 10(1.5)² = 40 − 22.5</div>
+                  <div class="result">= 17.5 m</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(c) x = 1.7 sec</div>
+                  <div class="step">h(1.7) = 40 − 10(1.7)² = 40 − 28.9</div>
+                  <div class="result">= 11.1 m</div>
+                </div>
+              </div>
+            </div>
+            <div class="part">
+              <div class="part-label">
+                (ii) When does stone hit the ground? Set h(x) = 0:
+              </div>
+              <div class="steps">
+                <div class="step">
+                  40 − 10x² = 0 &nbsp;→&nbsp; 10x² = 40 &nbsp;→&nbsp; x² = 4
+                </div>
+              </div>
+              <div class="result">x = 2 seconds</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q7</span
+            ><span class="q-title"
+              >Show parametric equations represent conic sections</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> Eliminate the parameter by squaring and
+              using trig identities (sin²θ + cos²θ = 1, sec²θ − tan²θ = 1).
+            </div>
+
+            <div class="part">
+              <div class="part-label">(i) x = at², y = 2at → show y² = 4ax</div>
+              <div class="steps">
+                <div class="step">From x = at²: t² = x/a</div>
+                <div class="step">
+                  From y = 2at: t = y/(2a), so t² = y²/(4a²)
+                </div>
+                <div class="step">
+                  Equate: y²/(4a²) = x/a &nbsp;→&nbsp; y² = 4ax ✓
+                </div>
+              </div>
+              <div class="result">y² = 4ax &nbsp; (Parabola)</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (ii) x = a cosθ, y = b sinθ → show x²/a² + y²/b² = 1
+              </div>
+              <div class="steps">
+                <div class="step">x/a = cosθ &nbsp; and &nbsp; y/b = sinθ</div>
+                <div class="step">
+                  Square and add: (x/a)² + (y/b)² = cos²θ + sin²θ = 1
+                </div>
+              </div>
+              <div class="result">x²/a² + y²/b² = 1 &nbsp; (Ellipse)</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (iii) x = a secθ, y = b tanθ → show x²/a² − y²/b² = 1
+              </div>
+              <div class="steps">
+                <div class="step">x/a = secθ &nbsp; and &nbsp; y/b = tanθ</div>
+                <div class="step">
+                  Square and subtract: (x/a)² − (y/b)² = sec²θ − tan²θ = 1
+                </div>
+              </div>
+              <div class="result">x²/a² − y²/b² = 1 &nbsp; (Hyperbola)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q8 SKIPPED -->
+        <div class="q-block" style="opacity: 0.5">
+          <div class="q-header">
+            <span class="q-num">Q8</span
+            ><span class="q-title">Hyperbolic identities</span
+            ><span class="skip-badge">SKIPPED (×)</span>
+          </div>
+          <div class="q-body">
+            <p
+              style="
+                color: var(--muted);
+                font-family: sans-serif;
+                font-size: 13px;
+              "
+            >
+              This question is excluded from your syllabus.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q9</span
+            ><span class="q-title"
+              >Determine whether the given function f is even or odd</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> Replace x with −x. If f(−x) = f(x) →
+              EVEN. If f(−x) = −f(x) → ODD. Otherwise → NEITHER.
+            </div>
+            <div class="sub-parts">
+              <div class="sub-part">
+                <div class="sub-lbl">(i) f(x) = x³ + x</div>
+                <div class="step">
+                  f(−x) = (−x)³ + (−x) = −x³ − x = −(x³+x) = −f(x)
+                </div>
+                <div class="result">ODD ✓</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(ii) f(x) = (x+2)²</div>
+                <div class="step">f(−x) = (−x+2)² = (2−x)²</div>
+                <div class="step">f(x) = (x+2)², −f(x) = −(x+2)²</div>
+                <div class="step">(2−x)² ≠ (x+2)² and ≠ −(x+2)²</div>
+                <div class="result">NEITHER</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(iii) f(x) = x√(x²+5)</div>
+                <div class="step">
+                  f(−x) = (−x)√((−x)²+5) = −x√(x²+5) = −f(x)
+                </div>
+                <div class="result">ODD ✓</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(iv) f(x) = (x−1)/(x+1), x ≠ −1</div>
+                <div class="step">
+                  f(−x) = (−x−1)/(−x+1) = −(x+1)/(1−x) = (x+1)/(x−1)
+                </div>
+                <div class="step">This is 1/f(x), not f(x) or −f(x)</div>
+                <div class="result">NEITHER</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(v) f(x) = x^(2/3) + 6</div>
+                <div class="step">
+                  f(−x) = (−x)^(2/3) + 6 = x^(2/3) + 6 = f(x)
+                </div>
+                <div class="result">EVEN ✓</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(vi) f(x) = (x³−x)/(x²+1)</div>
+                <div class="step">
+                  f(−x) = (−x³+x)/(x²+1) = −(x³−x)/(x²+1) = −f(x)
+                </div>
+                <div class="result">ODD ✓</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== EX 1.2 ==================== -->
+      <div class="panel" id="panel-ex12">
+        <div class="ex-title">
+          Exercise 1.2 — Composition of Functions &amp; Inverse
+        </div>
+        <div class="ex-desc">All questions included.</div>
+
+        <!-- Q1 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q1</span
+            ><span class="q-title"
+              >Find fog, gof, fof, gog for the given functions</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Key rule:</strong> fog(x) = f(g(x)) — apply g first, then
+              f to the result. Remember: fog ≠ gof in general.
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (i) f(x) = 2x+1 ; g(x) = 1/(x−1), x ≠ 1
+              </div>
+              <div class="sub-parts">
+                <div class="sub-part">
+                  <div class="sub-lbl">(a) fog(x) = f(g(x))</div>
+                  <div class="step">
+                    = f(1/(x−1)) = 2·(1/(x−1)) + 1 = 2/(x−1) + 1
+                  </div>
+                  <div class="step">= (2 + x − 1)/(x−1)</div>
+                  <div class="result">= (x+1)/(x−1), x ≠ 1</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(b) gof(x) = g(f(x))</div>
+                  <div class="step">= g(2x+1) = 1/((2x+1)−1) = 1/(2x)</div>
+                  <div class="result">= 1/(2x), x ≠ 0</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(c) fof(x) = f(f(x))</div>
+                  <div class="step">= f(2x+1) = 2(2x+1)+1 = 4x+2+1</div>
+                  <div class="result">= 4x + 3</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(d) gog(x) = g(g(x))</div>
+                  <div class="step">= g(1/(x−1)) = 1/(1/(x−1) − 1)</div>
+                  <div class="step">= 1/((1 − (x−1))/(x−1)) = (x−1)/(2−x)</div>
+                  <div class="result">= (x−1)/(2−x), x ≠ 2</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (ii) f(x) = √(x+1) ; g(x) = 1/x, x ≠ 0
+              </div>
+              <div class="sub-parts">
+                <div class="sub-part">
+                  <div class="sub-lbl">(a) fog(x)</div>
+                  <div class="step">= f(1/x) = √(1/x + 1) = √((x+1)/x)</div>
+                  <div class="result">= √((x+1)/x), x > 0</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(b) gof(x)</div>
+                  <div class="step">= g(√(x+1)) = 1/√(x+1)</div>
+                  <div class="result">= 1/√(x+1), x > −1</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(c) fof(x)</div>
+                  <div class="step">= f(√(x+1)) = √(√(x+1) + 1)</div>
+                  <div class="result">= √(√(x+1) + 1), x ≥ −1</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(d) gog(x)</div>
+                  <div class="step">= g(1/x) = 1/(1/x)</div>
+                  <div class="result">= x, x ≠ 0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (iii) f(x) = 1/(x−1), x ≠ 1 ; g(x) = (x²+1)²
+              </div>
+              <div class="sub-parts">
+                <div class="sub-part">
+                  <div class="sub-lbl">(a) fog(x)</div>
+                  <div class="step">= f((x²+1)²) = 1/((x²+1)² − 1)</div>
+                  <div class="step">= 1/(x⁴+2x²+1−1) = 1/(x⁴+2x²)</div>
+                  <div class="result">= 1/(x²(x²+2))</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(b) gof(x)</div>
+                  <div class="step">= g(1/(x−1)) = (1/(x−1)² + 1)²</div>
+                  <div class="step">= ((1+(x−1)²)/(x−1)²)²</div>
+                  <div class="result">= ((x²−2x+2)/(x−1)²)²</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(c) fof(x)</div>
+                  <div class="step">= f(1/(x−1)) = 1/(1/(x−1) − 1)</div>
+                  <div class="step">= 1/((1−(x−1))/(x−1)) = (x−1)/(2−x)</div>
+                  <div class="result">= (x−1)/(2−x), x ≠ 2</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(d) gog(x)</div>
+                  <div class="step">= g((x²+1)²) = ((x²+1)⁴ + 1)²</div>
+                  <div class="result">= ((x²+1)⁴ + 1)²</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (iv) f(x) = 3x⁴ − 2x² ; g(x) = √x, x ≥ 0
+              </div>
+              <div class="sub-parts">
+                <div class="sub-part">
+                  <div class="sub-lbl">(a) fog(x)</div>
+                  <div class="step">= f(√x) = 3(√x)⁴ − 2(√x)²</div>
+                  <div class="step">= 3x² − 2x</div>
+                  <div class="result">= 3x² − 2x, x ≥ 0</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(b) gof(x)</div>
+                  <div class="step">= g(3x⁴−2x²) = √(3x⁴−2x²)</div>
+                  <div class="step">= √(x²(3x²−2)) = |x|√(3x²−2)</div>
+                  <div class="result">= |x|√(3x²−2), where 3x²≥2</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(c) fof(x)</div>
+                  <div class="step">= f(3x⁴−2x²)</div>
+                  <div class="step">= 3(3x⁴−2x²)⁴ − 2(3x⁴−2x²)²</div>
+                  <div class="result">(complex, leave in this form)</div>
+                </div>
+                <div class="sub-part">
+                  <div class="sub-lbl">(d) gog(x)</div>
+                  <div class="step">= g(√x) = √(√x) = x^(1/4)</div>
+                  <div class="result">= x^(1/4), x ≥ 0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q2</span
+            ><span class="q-title"
+              >Find f⁻¹(x) and verify f(f⁻¹(x)) = f⁻¹(f(x)) = x</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method to find inverse:</strong> Write y = f(x). Swap:
+              make x the subject (solve for x in terms of y). Replace y with x
+              to get f⁻¹(x). Then verify by composition.
+            </div>
+
+            <div class="part">
+              <div class="part-label">(i) f(x) = −2x + 8</div>
+              <div class="steps">
+                <div class="step">
+                  y = −2x + 8 &nbsp;→&nbsp; 2x = 8 − y &nbsp;→&nbsp; x = (8−y)/2
+                </div>
+              </div>
+              <div class="result">
+                f⁻¹(x) = (8−x)/2 &nbsp;→&nbsp; f⁻¹(−1) = 9/2
+              </div>
+              <div class="steps">
+                <div class="step">
+                  <strong>Verify:</strong> f(f⁻¹(x)) = f((8−x)/2) = −2·(8−x)/2 +
+                  8 = −(8−x)+8 = x ✓
+                </div>
+                <div class="step">f⁻¹(f(x)) = (8−(−2x+8))/2 = 2x/2 = x ✓</div>
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(ii) f(x) = 3x³ + 7</div>
+              <div class="steps">
+                <div class="step">
+                  y = 3x³+7 &nbsp;→&nbsp; x³ = (y−7)/3 &nbsp;→&nbsp; x =
+                  ∛((y−7)/3)
+                </div>
+              </div>
+              <div class="result">
+                f⁻¹(x) = ∛((x−7)/3) &nbsp;→&nbsp; f⁻¹(−1) = ∛(−8/3) = −2/∛3
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(iii) f(x) = (−x + 9)³ = (9−x)³</div>
+              <div class="steps">
+                <div class="step">
+                  y = (9−x)³ &nbsp;→&nbsp; y^(1/3) = 9−x &nbsp;→&nbsp; x = 9 −
+                  y^(1/3)
+                </div>
+              </div>
+              <div class="result">
+                f⁻¹(x) = 9 − ∛x &nbsp;→&nbsp; f⁻¹(−1) = 9 − (−1) = 10
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(iv) f(x) = (2x+1)/(x−1), x > 1</div>
+              <div class="steps">
+                <div class="step">
+                  y(x−1) = 2x+1 &nbsp;→&nbsp; xy − y = 2x+1 &nbsp;→&nbsp; x(y−2)
+                  = y+1
+                </div>
+              </div>
+              <div class="result">
+                f⁻¹(x) = (x+1)/(x−2), x ≠ 2 &nbsp;→&nbsp; f⁻¹(−1) = 0/(−3) = 0
+              </div>
+              <div class="steps">
+                <div class="step">
+                  <strong>Verify:</strong> f(f⁻¹(x)) = (2(x+1)/(x−2) + 1) /
+                  ((x+1)/(x−2) − 1) = (2(x+1)+(x−2)) / ((x+1)−(x−2)) = 3x/3 = x
+                  ✓
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q3</span
+            ><span class="q-title"
+              >Without finding inverse, state domain and range of f⁻¹</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Key fact:</strong> Domain of f⁻¹ = Range of f. Range of
+              f⁻¹ = Domain of f. So just find domain and range of f, then swap
+              them.
+            </div>
+            <table>
+              <tr>
+                <th>Function f</th>
+                <th>Domain of f</th>
+                <th>Range of f</th>
+                <th>Domain of f⁻¹</th>
+                <th>Range of f⁻¹</th>
+              </tr>
+              <tr>
+                <td>(i) f(x) = √(x+2)</td>
+                <td>[−2, +∞)</td>
+                <td>[0, +∞)</td>
+                <td>[0, +∞)</td>
+                <td>[−2, +∞)</td>
+              </tr>
+              <tr>
+                <td>(ii) f(x) = (x−1)/(x−4)</td>
+                <td>ℝ − {4}</td>
+                <td>ℝ − {1}</td>
+                <td>ℝ − {1}</td>
+                <td>ℝ − {4}</td>
+              </tr>
+              <tr>
+                <td>(iii) f(x) = 1/(x+3)</td>
+                <td>ℝ − {−3}</td>
+                <td>ℝ − {0}</td>
+                <td>ℝ − {0}</td>
+                <td>ℝ − {−3}</td>
+              </tr>
+              <tr>
+                <td>(iv) f(x) = (x−5)², x ≥ 5</td>
+                <td>[5, +∞)</td>
+                <td>[0, +∞)</td>
+                <td>[0, +∞)</td>
+                <td>[5, +∞)</td>
+              </tr>
+            </table>
+            <div class="tip">
+              <strong>Why does (ii) have Range = ℝ−{1}?</strong> Set y =
+              (x−1)/(x−4) and solve for x: x = (4y−1)/(y−1). This is undefined
+              when y = 1, so y = 1 is never an output.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== EX 1.3 ==================== -->
+      <div class="panel" id="panel-ex13">
+        <div class="ex-title">Exercise 1.3 — Limits of Functions</div>
+        <div class="ex-desc">
+          Q4 parts (x) and (xi) are skipped as per your syllabus.
+        </div>
+
+        <!-- Q1 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q1</span
+            ><span class="q-title"
+              >Evaluate limits using theorems (direct substitution)</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> For polynomials and rational functions
+              where the denominator ≠ 0 at the limit point, simply substitute
+              the value of x directly.
+            </div>
+            <div class="sub-parts">
+              <div class="sub-part">
+                <div class="sub-lbl">(i) lim(x→3) (2x + 4)</div>
+                <div class="step">= 2(3) + 4</div>
+                <div class="result">= 10</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(ii) lim(x→−1) (3x² − 2x + 4)</div>
+                <div class="step">= 3(1) − 2(−1) + 4 = 3 + 2 + 4</div>
+                <div class="result">= 9</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(iii) lim(x→3) (x² + x + 4)</div>
+                <div class="step">= 9 + 3 + 4</div>
+                <div class="result">= 16</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(iv) lim(x→2) (4 − x²)</div>
+                <div class="step">= 4 − 4</div>
+                <div class="result">= 0</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(v) lim(x→2) (x³ − x + 6)</div>
+                <div class="step">= 8 − 2 + 6</div>
+                <div class="result">= 12</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(vi) lim(x→−2) (2x³ + 5) / (3x − 2)</div>
+                <div class="step">
+                  = (2(−8) + 5) / (3(−2) − 2) = (−16+5) / (−8)
+                </div>
+                <div class="result">= −11/(−8) = 11/8</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q2</span
+            ><span class="q-title"
+              >Evaluate limits using algebraic techniques (0/0 forms)</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> When direct substitution gives 0/0,
+              factor the numerator and/or denominator, cancel the common factor
+              causing the zero, then substitute.
+            </div>
+
+            <div class="part">
+              <div class="part-label">(i) lim(x→−1) (x − x³) / (x + 1)</div>
+              <div class="steps">
+                <div class="step">
+                  Direct sub: (−1−(−1)) / 0 = 0/0 ← indeterminate, must factor
+                </div>
+                <div class="step">
+                  = lim x(1 − x²) / (x+1) = lim x(1−x)(1+x) / (x+1)
+                </div>
+                <div class="step">Cancel (1+x): = lim x(1−x) &nbsp;at x=−1</div>
+              </div>
+              <div class="result">= (−1)(1−(−1)) = (−1)(2) = −2</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(ii) lim(x→0) (3x² + 4x) / (x + x²)</div>
+              <div class="steps">
+                <div class="step">
+                  = lim x(3x + 4) / x(1 + x) &nbsp;← factor x from top and
+                  bottom
+                </div>
+                <div class="step">
+                  Cancel x: = lim (3x+4)/(1+x) &nbsp;at x=0
+                </div>
+              </div>
+              <div class="result">= 4/1 = 4</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (iii) lim(x→2) (x³ − 8) / (x² + x − 6)
+              </div>
+              <div class="steps">
+                <div class="step">Factor top: x³−8 = (x−2)(x²+2x+4)</div>
+                <div class="step">Factor bottom: x²+x−6 = (x−2)(x+3)</div>
+                <div class="step">
+                  Cancel (x−2): = lim (x²+2x+4)/(x+3) &nbsp;at x=2
+                </div>
+              </div>
+              <div class="result">= (4+4+4)/(2+3) = 12/5</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (iv) lim(x→1) (x³ − 3x² + 3x − 1) / (x³ − x)
+              </div>
+              <div class="steps">
+                <div class="step">Top: x³−3x²+3x−1 = (x−1)³</div>
+                <div class="step">Bottom: x³−x = x(x²−1) = x(x−1)(x+1)</div>
+                <div class="step">
+                  Cancel (x−1): = lim (x−1)² / (x(x+1)) &nbsp;at x=1
+                </div>
+              </div>
+              <div class="result">= (0)² / (1·2) = 0</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(v) lim(x→−1) (x³ + x²) / (x + 1)</div>
+              <div class="steps">
+                <div class="step">
+                  = lim x²(x+1) / (x+1) &nbsp;← factor x² from top
+                </div>
+                <div class="step">Cancel (x+1): = lim x² &nbsp;at x=−1</div>
+              </div>
+              <div class="result">= (−1)² = 1</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (vi) lim(x→4) (2x² − 32) / (x³ − 4x²)
+              </div>
+              <div class="steps">
+                <div class="step">Top: 2(x²−16) = 2(x−4)(x+4)</div>
+                <div class="step">Bottom: x²(x−4)</div>
+                <div class="step">
+                  Cancel (x−4): = lim 2(x+4)/x² &nbsp;at x=4
+                </div>
+              </div>
+              <div class="result">= 2(8)/16 = 16/16 = 1</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(vii) lim(x→2) (√x − √2) / (x − 2)</div>
+              <div class="steps">
+                <div class="step">
+                  Rationalize: multiply top and bottom by (√x + √2)
+                </div>
+                <div class="step">= lim (x − 2) / ((x−2)(√x + √2))</div>
+                <div class="step">
+                  Cancel (x−2): = lim 1/(√x + √2) &nbsp;at x=2
+                </div>
+              </div>
+              <div class="result">= 1/(√2 + √2) = 1/(2√2) = √2/4</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(viii) lim(h→0) (√(x+h) − √x) / h</div>
+              <div class="steps">
+                <div class="step">
+                  Rationalize: multiply by (√(x+h) + √x) / (√(x+h) + √x)
+                </div>
+                <div class="step">
+                  = lim (x+h−x) / (h(√(x+h)+√x)) = lim h / (h(√(x+h)+√x))
+                </div>
+                <div class="step">
+                  Cancel h: = lim 1/(√(x+h)+√x) &nbsp;as h→0
+                </div>
+              </div>
+              <div class="result">= 1/(2√x)</div>
+              <div class="tip">
+                <strong>Important:</strong> This is the derivative of √x — your
+                first encounter with differentiation from first principles!
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(ix) lim(x→a) (xⁿ − aⁿ) / (xᵐ − aᵐ)</div>
+              <div class="steps">
+                <div class="step">
+                  Using standard result: lim(x→a)(xⁿ−aⁿ)/(x−a) = naⁿ⁻¹
+                </div>
+                <div class="step">
+                  = [lim(xⁿ−aⁿ)/(x−a)] / [lim(xᵐ−aᵐ)/(x−a)] = naⁿ⁻¹ / maᵐ⁻¹
+                </div>
+              </div>
+              <div class="result">= (n/m) · aⁿ⁻ᵐ</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q3</span
+            ><span class="q-title"
+              >Trigonometric and special limits &nbsp;<span class="skip-badge"
+                >Parts (x) and (xi) skipped</span
+              ></span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method"><strong>Key formulas to memorize:</strong></div>
+            <div class="sub-parts">
+              <div class="sub-part">
+                <div class="formula">lim(x→0) sin x / x = 1</div>
+              </div>
+              <div class="sub-part">
+                <div class="formula">lim(x→0) (1−cos x) / x = 0</div>
+              </div>
+              <div class="sub-part">
+                <div class="formula">lim(x→0) tan x / x = 1</div>
+              </div>
+              <div class="sub-part">
+                <div class="formula">sin²x + cos²x = 1</div>
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(i) lim(x→0) sin 7x / x</div>
+              <div class="steps">
+                <div class="step">
+                  Rewrite: = 7 · lim(x→0) sin 7x / (7x) &nbsp;← multiply and
+                  divide by 7
+                </div>
+                <div class="step">Let t = 7x → as x→0, t→0</div>
+                <div class="step">= 7 · lim(t→0) sin t / t = 7 · 1</div>
+              </div>
+              <div class="result">= 7</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (ii) lim(x→0) sin x° / x &nbsp;(x in degrees)
+              </div>
+              <div class="steps">
+                <div class="step">Convert: x° = x · π/180 radians</div>
+                <div class="step">sin x° = sin(xπ/180)</div>
+                <div class="step">
+                  = lim(x→0) sin(xπ/180) / x = (π/180) · lim sin(t)/t &nbsp;(t =
+                  xπ/180)
+                </div>
+              </div>
+              <div class="result">= π/180</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(iii) lim(θ→0) (1 − cosθ) / sinθ</div>
+              <div class="steps">
+                <div class="step">Multiply top and bottom by (1 + cosθ):</div>
+                <div class="step">
+                  = lim sin²θ / (sinθ(1+cosθ)) = lim sinθ / (1+cosθ)
+                </div>
+                <div class="step">As θ→0: sinθ→0, 1+cosθ→2</div>
+              </div>
+              <div class="result">= 0/2 = 0</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(iv) lim(x→π) sin x / (π − x)</div>
+              <div class="steps">
+                <div class="step">
+                  Let t = π − x &nbsp;→&nbsp; x = π − t. As x→π, t→0.
+                </div>
+                <div class="step">sin x = sin(π − t) = sin t</div>
+                <div class="step">= lim(t→0) sin t / t</div>
+              </div>
+              <div class="result">= 1</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(v) lim(x→0) sin(ax) / sin(bx)</div>
+              <div class="steps">
+                <div class="step">Divide top and bottom by x:</div>
+                <div class="step">
+                  = lim [sin(ax)/x] / [sin(bx)/x] = lim [sin(ax)/(ax)·a] /
+                  [sin(bx)/(bx)·b]
+                </div>
+                <div class="step">= (1·a) / (1·b)</div>
+              </div>
+              <div class="result">= a/b</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(vi) lim(x→0) x / tan x</div>
+              <div class="steps">
+                <div class="step">
+                  tan x = sin x / cos x, so x/tan x = x·cos x / sin x = cos x ·
+                  (x/sin x)
+                </div>
+                <div class="step">= lim cos x · lim (x/sin x) = 1 · 1</div>
+              </div>
+              <div class="result">= 1</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(vii) lim(x→0) (1 − cos 2x) / x²</div>
+              <div class="steps">
+                <div class="step">Use identity: 1 − cos 2x = 2 sin²x</div>
+                <div class="step">= lim 2sin²x / x² = 2 · (lim sinx/x)²</div>
+              </div>
+              <div class="result">= 2 · (1)² = 2</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(viii) lim(x→0) (1 − cos x) / sin²x</div>
+              <div class="steps">
+                <div class="step">sin²x = 1 − cos²x = (1−cosx)(1+cosx)</div>
+                <div class="step">
+                  = lim (1−cosx) / ((1−cosx)(1+cosx)) = lim 1/(1+cosx)
+                </div>
+              </div>
+              <div class="result">= 1/(1+1) = 1/2</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(ix) lim(θ→0) sin²θ / θ</div>
+              <div class="steps">
+                <div class="step">= lim (sinθ/θ) · sinθ = 1 · sin(0)</div>
+              </div>
+              <div class="result">= 0</div>
+            </div>
+
+            <div class="part" style="opacity: 0.5">
+              <div class="part-label">
+                (x) lim(x→0) (sec x − cos x) / x &nbsp;<span class="skip-badge"
+                  >SKIPPED (×)</span
+                >
+              </div>
+            </div>
+            <div class="part" style="opacity: 0.5">
+              <div class="part-label">
+                (xi) lim(θ→0) (1 − cos θ) / (1 − cos pθ) &nbsp;<span
+                  class="skip-badge"
+                  >SKIPPED (×)</span
+                >
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (xii) lim(θ→0) (tan θ − sin θ) / sin³θ
+              </div>
+              <div class="steps">
+                <div class="step">
+                  tan θ − sin θ = sin θ/cos θ − sin θ = sin θ(1/cos θ − 1) =
+                  sinθ(1−cosθ)/cosθ
+                </div>
+                <div class="step">
+                  = lim sinθ(1−cosθ) / (cosθ · sin³θ) = lim (1−cosθ) / (cosθ ·
+                  sin²θ)
+                </div>
+                <div class="step">sin²θ = 1−cos²θ = (1−cosθ)(1+cosθ)</div>
+                <div class="step">
+                  = lim (1−cosθ) / (cosθ(1−cosθ)(1+cosθ)) = lim 1/(cosθ(1+cosθ))
+                </div>
+              </div>
+              <div class="result">= 1/(1·2) = 1/2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q4</span
+            ><span class="q-title"
+              >Express limits in terms of e &nbsp;<span class="skip-badge"
+                >Parts (x), (xi) skipped</span
+              ></span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Key identities to use:</strong> lim(n→∞)(1+1/n)ⁿ = e
+              &nbsp;and&nbsp; lim(x→0)(1+x)^(1/x) = e
+            </div>
+
+            <div class="sub-parts">
+              <div class="sub-part">
+                <div class="sub-lbl">(i) lim(n→∞) (1 + 1/n)^(2n)</div>
+                <div class="step">= [(1+1/n)ⁿ]² → e²</div>
+                <div class="result">= e²</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(ii) lim(n→∞) (1 + 1/n)^(n+2)</div>
+                <div class="step">= (1+1/n)ⁿ · (1+1/n)² → e · 1</div>
+                <div class="result">= e</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(iii) lim(n→∞) (1 − 1/n)ⁿ</div>
+                <div class="step">Let m = −n: = [(1+1/m)^m]^(−1) → e^(−1)</div>
+                <div class="result">= 1/e</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(iv) lim(n→∞) (1 + 3/n)ⁿ</div>
+                <div class="step">Let m = n/3: = [(1+1/m)^m]³ → e³</div>
+                <div class="result">= e³</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(v) lim(n→∞) (1 + 4/n)ⁿ</div>
+                <div class="step">Let m = n/4: = [(1+1/m)^m]⁴ → e⁴</div>
+                <div class="result">= e⁴</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(vi) lim(x→0) (1 + 3x)^(2/x)</div>
+                <div class="step">= [(1+3x)^(1/3x)]^6 → e^6</div>
+                <div class="result">= e⁶</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(vii) lim(x→0) (1 + 2x)^(1/(2x))</div>
+                <div class="step">Let t = 2x: = lim(t→0)(1+t)^(1/t) → e</div>
+                <div class="result">= e</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(viii) lim(h→0) (1 − 2h)^(1/h)</div>
+                <div class="step">= [(1−2h)^(1/(−2h))]^(−2) → e^(−2)</div>
+                <div class="result">= 1/e²</div>
+              </div>
+              <div class="sub-part">
+                <div class="sub-lbl">(ix) lim(x→∞) (x/(x+1))^x</div>
+                <div class="step">
+                  = lim(1 − 1/(x+1))^x ≈ lim(1−1/(x+1))^(x+1) · (1−1/(x+1))^(−1)
+                  → e^(−1) · 1
+                </div>
+                <div class="result">= 1/e</div>
+              </div>
+              <div class="sub-part" style="opacity: 0.5">
+                <div class="sub-lbl">
+                  (x) and (xi) — <span class="skip-badge">SKIPPED (×)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== EX 1.4 ==================== -->
+      <div class="panel" id="panel-ex14">
+        <div class="ex-title">Exercise 1.4 — Continuity of Functions</div>
+        <div class="ex-desc">
+          All questions included. Continuity requires three conditions: (1) f(c)
+          defined, (2) limit exists, (3) limit = f(c).
+        </div>
+
+        <!-- Q1 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q1</span
+            ><span class="q-title">Find LHL, RHL, and the limit</span>
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> LHL = approach from left (x→c⁻). RHL =
+              approach from right (x→c⁺). Limit exists only if LHL = RHL.
+            </div>
+
+            <div class="part">
+              <div class="part-label">(i) f(x) = 2x² + x − 5, c = 1</div>
+              <div class="steps">
+                <div class="step">
+                  LHL = lim(x→1⁻)(2x²+x−5) = 2+1−5 = <strong>−2</strong>
+                </div>
+                <div class="step">
+                  RHL = lim(x→1⁺)(2x²+x−5) = 2+1−5 = <strong>−2</strong>
+                </div>
+                <div class="step">LHL = RHL → limit exists</div>
+              </div>
+              <div class="result">
+                lim f(x) = −2. Also f(1) = −2 → Continuous at c=1.
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(ii) f(x) = (x² − 9)/(x − 3), c = −3</div>
+              <div class="steps">
+                <div class="step">
+                  At x = −3: numerator = 9−9 = 0, denominator = −3−3 = −6 (not
+                  0/0)
+                </div>
+                <div class="step">LHL = 0 / (−6) = 0 &nbsp;&nbsp; RHL = 0</div>
+              </div>
+              <div class="result">
+                lim f(x) = 0 at c = −3. Function is continuous here.
+              </div>
+              <div class="tip">
+                <strong>Note:</strong> The "interesting" discontinuity for this
+                function is at x = 3 (where 0/0 occurs), not x = −3.
+              </div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">(iii) f(x) = |x − 5|, c = 5</div>
+              <div class="steps">
+                <div class="step">
+                  For x &lt; 5: |x−5| = 5−x &nbsp;→&nbsp; LHL = lim(x→5⁻)(5−x) =
+                  0
+                </div>
+                <div class="step">
+                  For x &gt; 5: |x−5| = x−5 &nbsp;→&nbsp; RHL = lim(x→5⁺)(x−5) =
+                  0
+                </div>
+                <div class="step">LHL = RHL = 0, f(5) = |5−5| = 0</div>
+              </div>
+              <div class="result">Limit = 0. Continuous at c = 5.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q2</span
+            ><span class="q-title">Discuss continuity of f at x = c</span>
+          </div>
+          <div class="q-body">
+            <div class="part">
+              <div class="part-label">
+                (i) f(x) = { 2x+5 if x ≤ 2; 4x+1 if x > 2 }, c = 2
+              </div>
+              <div class="disc-check">
+                <div class="check-box pass">
+                  <div class="lbl">(1) f(2) defined?</div>
+                  <div class="val">f(2) = 2(2)+5 = 9 ✓</div>
+                </div>
+                <div class="check-box pass">
+                  <div class="lbl">(2) Limit exists?</div>
+                  <div class="val">LHL = 9, RHL = 9 ✓</div>
+                </div>
+                <div class="check-box pass">
+                  <div class="lbl">(3) Limit = f(2)?</div>
+                  <div class="val">9 = 9 ✓</div>
+                </div>
+              </div>
+              <div class="result">f is CONTINUOUS at x = 2.</div>
+            </div>
+
+            <div class="part">
+              <div class="part-label">
+                (ii) f(x) = { 3x−1 if x&lt;1; 4 if x=1; 2x if x&gt;1 }, c = 1
+              </div>
+              <div class="disc-check">
+                <div class="check-box pass">
+                  <div class="lbl">(1) f(1) defined?</div>
+                  <div class="val">f(1) = 4 ✓</div>
+                </div>
+                <div class="check-box pass">
+                  <div class="lbl">(2) Limit exists?</div>
+                  <div class="val">
+                    LHL = 3(1)−1 = 2, RHL = 2(1) = 2. Equal ✓
+                  </div>
+                </div>
+                <div class="check-box fail">
+                  <div class="lbl">(3) Limit = f(1)?</div>
+                  <div class="val">2 ≠ 4 ✗</div>
+                </div>
+              </div>
+              <div class="result">
+                f is DISCONTINUOUS at x = 1. (Condition 3 fails)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q3</span
+            ><span class="q-title"
+              >f(x) = {3x, x≤−2; x²−1, −2&lt;x&lt;2; 3, x≥2}. Discuss at x=2 and
+              x=−2.</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="part">
+              <div class="part-label">At x = 2:</div>
+              <div class="steps">
+                <div class="step">LHL = lim(x→2⁻)(x²−1) = 4−1 = 3</div>
+                <div class="step">RHL = lim(x→2⁺)(3) = 3</div>
+                <div class="step">f(2) = 3 (from third piece)</div>
+              </div>
+              <div class="result">
+                All 3 conditions satisfied → CONTINUOUS at x = 2.
+              </div>
+            </div>
+            <div class="part">
+              <div class="part-label">At x = −2:</div>
+              <div class="steps">
+                <div class="step">LHL = lim(x→−2⁻)(3x) = 3(−2) = −6</div>
+                <div class="step">RHL = lim(x→−2⁺)(x²−1) = 4−1 = 3</div>
+                <div class="step">LHL = −6 ≠ 3 = RHL</div>
+              </div>
+              <div class="result">
+                Limit does not exist → DISCONTINUOUS at x = −2.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q4</span
+            ><span class="q-title"
+              >f(x) = {x+2 if x≤−1; c+2 if x&gt;−1}. Find c so lim(x→−1) f(x)
+              exists.</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> For the limit to exist, LHL must equal
+              RHL. Set them equal and solve for c.
+            </div>
+            <div class="steps">
+              <div class="step">LHL = lim(x→−1⁻)(x+2) = −1+2 = 1</div>
+              <div class="step">RHL = lim(x→−1⁺)(c+2) = c+2</div>
+              <div class="step">
+                For limit to exist: c+2 = 1 &nbsp;→&nbsp; c = −1
+              </div>
+            </div>
+            <div class="result">c = −1</div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q5</span
+            ><span class="q-title"
+              >Find m and n so that f is continuous at x = 3</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="part">
+              <div class="part-label">
+                (i) f(x) = { mx if x&lt;3 ; n if x=3 ; −2x+9 if x&gt;3 }
+              </div>
+              <div class="steps">
+                <div class="step">LHL = lim(x→3⁻)(mx) = 3m</div>
+                <div class="step">RHL = lim(x→3⁺)(−2x+9) = −6+9 = 3</div>
+                <div class="step">f(3) = n</div>
+                <div class="step">
+                  For continuity: 3m = n = 3 &nbsp;→&nbsp; m = 1, n = 3
+                </div>
+              </div>
+              <div class="result">m = 1, n = 3</div>
+            </div>
+            <div class="part">
+              <div class="part-label">
+                (ii) f(x) = { mx if x&lt;3 ; x² if x≥3 }
+              </div>
+              <div class="steps">
+                <div class="step">LHL = lim(x→3⁻)(mx) = 3m</div>
+                <div class="step">RHL = lim(x→3⁺)(x²) = 9</div>
+                <div class="step">f(3) = 9</div>
+                <div class="step">
+                  For continuity: 3m = 9 &nbsp;→&nbsp; m = 3
+                </div>
+              </div>
+              <div class="result">m = 3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="q-block">
+          <div class="q-header">
+            <span class="q-num">Q6</span
+            ><span class="q-title"
+              >f(x) = {(√(2x+5) − √(x+7))/(x−2) for x≠2; k for x=2}. Find k for
+              continuity.</span
+            >
+          </div>
+          <div class="q-body">
+            <div class="method">
+              <strong>Method:</strong> For continuity at x=2, k must equal the
+              limit. The limit is 0/0 form — rationalize the numerator by
+              multiplying by the conjugate.
+            </div>
+            <div class="steps">
+              <div class="step">
+                Multiply top and bottom by (√(2x+5) + √(x+7)):
+              </div>
+              <div class="step">
+                = lim [(2x+5) − (x+7)] / [(x−2)(√(2x+5) + √(x+7))]
+              </div>
+              <div class="step">= lim (x−2) / [(x−2)(√(2x+5) + √(x+7))]</div>
+              <div class="step">Cancel (x−2): = lim 1/(√(2x+5) + √(x+7))</div>
+              <div class="step">At x = 2: = 1/(√9 + √9) = 1/(3+3) = 1/6</div>
+            </div>
+            <div class="result">k = 1/6</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end content -->
+
+    <script>
+      function show(id) {
+        document
+          .querySelectorAll(".panel")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document.getElementById("panel-" + id).classList.add("active");
+        event.target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
